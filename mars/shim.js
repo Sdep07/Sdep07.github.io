@@ -98,6 +98,10 @@ window.dash = (() => {
   ['z', 'b', 'sa', 'st'].forEach((p) => { SRC[p + '_cr'] = () => ({ ad_creatives: [] }); SRC[p + '_vid'] = () => ({ ad_videos: [] }); });
   // Marketer view: ads for the creative table; age/placement/region tables cover a fixed saved window (S.bk_range)
   SRC.ads = () => ans(byEntity(EC() + '_ad', P().since, P().until, 50));
+  // Warning: control leakage always looks at the last 7 full days (ending yesterday)
+  const last7 = () => { const y = new Date(Date.parse(S.meta.asof + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10); return [new Date(Date.parse(y + 'T00:00:00Z') - 6 * 864e5).toISOString().slice(0, 10), y]; };
+  SRC.ads7 = () => { const [a, b] = last7(); return ans(byEntity(EC() + '_ad', a, b)); };
+  SRC.acct7 = () => { const [a, b] = last7(); return ans(whole(EC() + '_cd', a, b)); };
   const bk = (k) => () => ans(((S.bk && S.bk[k]) || []).map((r) => {
     const o = Object.assign({}, r);
     if (r.results) o.results = resObj(r.results);
