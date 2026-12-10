@@ -178,3 +178,7 @@ a.z-dl{text-decoration:none;box-sizing:border-box}a.z-dl[hidden]{display:none}
 td.z-leak-bad{color:var(--m-red);font-weight:600;white-space:nowrap}
 td.z-leak-warn{color:#b26a00;font-weight:600;white-space:nowrap}
 @media (min-width:1100px){.z-top{flex-wrap:nowrap}.z-ctrls{flex-wrap:nowrap}.z-top:has(.z-custom:not([hidden])),.z-top:has(.z-custom:not([hidden])) .z-ctrls{flex-wrap:wrap}}
+button.z-asof{font-family:inherit;cursor:pointer;position:relative}
+button.z-asof:hover{background:#d8eedf}
+.z-asof-tip{position:absolute;top:calc(100% + 6px);left:0;z-index:20;background:var(--m-card);color:var(--m-text);border:1px solid var(--m-line);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:6px 10px;font-size:12px;font-weight:500;white-space:nowrap}
+.z-asof-tip[hidden]{display:none}

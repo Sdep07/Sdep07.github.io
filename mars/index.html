@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>MARS – Meta Automate Reports</title>
 <meta name="claude:search" content="A read-only Meta ads report, with a client view and a marketer view, for six clients: Zayma, Hokipo, Whimsy Beauty, Maayam, Berkowits and Sky Sham with Sky Tours. Pick a client and a date range to see spend, sales or enquiries, cost per result, campaign tables, daily charts and creative winner cards with thumbnails. Works like a shareable client dashboard or performance report, refreshed every morning.">
-<link rel="stylesheet" href="style.css?v=20261210b">
+<link rel="stylesheet" href="style.css?v=20261210c">
 </head>
 <body>
 <div class="z-wrap" id="top">
 <header class="z-top" id="header">
-  <div class="z-brand"><span class="z-logostack"><span class="z-logo" aria-hidden="true"><span class="z-orbit"></span></span><span class="z-mark">MARS</span></span><span class="z-lab z-sub">Meta Automate Reports</span><span class="z-asof" data-draw="asof">Loading…</span></div>
+  <div class="z-brand"><span class="z-logostack"><span class="z-logo" aria-hidden="true"><span class="z-orbit"></span></span><span class="z-mark">MARS</span></span><span class="z-lab z-sub">Meta Automate Reports</span><button type="button" class="z-asof" data-draw="asof" aria-expanded="false" aria-label="Show when the numbers were last updated">Updated</button></div>
   <div class="z-dlwrap"><button type="button" class="z-dl" id="z-dl" aria-label="Download this client report as a PDF" hidden><svg class="z-dl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="z-dl-idle">Download report</span><span class="z-dl-busy" hidden>Preparing PDF…</span></button><a class="z-dl" id="z-dl-link" href="#" target="_blank" rel="noopener" hidden><svg class="z-dl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download report</span></a><span class="z-dl-err" data-draw="pdfmsg" hidden></span></div>
   <div class="z-ctrls" id="controls">
     <span class="z-lab">Client</span>
@@ -123,12 +123,12 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="shim.js?v=20261210b"></script>
+<script src="shim.js?v=20261210c"></script>
 <script>
 {
   const files = ['data.js', 'draw.js', 'data_b.js', 'draw_b.js', 'budget.js', 'sky.js', 'brief.js', 'creative.js', 'pdf.js', 'leak.js'];
   const msg = document.getElementById('z-loading');
-  const one = (src) => new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src + '?v=20261210b'; s.onload = ok; s.onerror = () => bad(new Error(src)); document.body.append(s); });
+  const one = (src) => new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src + '?v=20261210c'; s.onload = ok; s.onerror = () => bad(new Error(src)); document.body.append(s); });
   fetch('data.json').then((r) => { if (!r.ok) throw new Error('data ' + r.status); return r.json(); }).then(async (snap) => {
     dash.load(snap);
     for (const f of files) await one(f);

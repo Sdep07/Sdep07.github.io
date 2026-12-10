@@ -147,9 +147,20 @@ dash.draw('bkrange', (el) => {
 });
 
 // ---------- Last update stamp ----------
+// "Updated" badge: click (or hover) shows when the numbers were last saved
 dash.draw('asof', (el) => {
   const g = new Date(dash.snap().meta.generated);
-  el.textContent = 'Updated ' + g.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' IST';
+  const when = 'Last updated ' + g.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' IST';
+  let tip = el.querySelector('.z-asof-tip');
+  if (!tip) {
+    el.textContent = 'Updated';
+    tip = document.createElement('span'); tip.className = 'z-asof-tip'; tip.hidden = true; tip.setAttribute('role', 'tooltip');
+    el.append(tip);
+    el.addEventListener('click', (e) => { e.stopPropagation(); tip.hidden = !tip.hidden; el.setAttribute('aria-expanded', tip.hidden ? 'false' : 'true'); });
+    document.addEventListener('click', () => { tip.hidden = true; el.setAttribute('aria-expanded', 'false'); });
+  }
+  tip.textContent = when;
+  el.title = when;
 });
 
 // ---------- Drawings ----------
