@@ -97,7 +97,7 @@ window.dash = (() => {
   };
   ['z', 'b', 'sa', 'st'].forEach((p) => { SRC[p + '_cr'] = () => ({ ad_creatives: [] }); SRC[p + '_vid'] = () => ({ ad_videos: [] }); });
   // Marketer view: ads for the creative table; age/placement/region tables cover a fixed saved window (S.bk_range)
-  SRC.ads = () => ans(byEntity('z_ad', P().since, P().until, 50));
+  SRC.ads = () => ans(byEntity(EC() + '_ad', P().since, P().until, 50));
   const bk = (k) => () => ans(((S.bk && S.bk[k]) || []).map((r) => {
     const o = Object.assign({}, r);
     if (r.results) o.results = resObj(r.results);
@@ -105,7 +105,7 @@ window.dash = (() => {
     return o;
   }));
   Object.assign(SRC, {
-    agegender: bk('z_ag'), placements: bk('z_place'), regions: bk('z_geo'),
+    agegender: () => bk(EC() + '_ag')(), placements: () => bk(EC() + '_place')(), regions: () => bk(EC() + '_geo')(),
     b_agegender: bk('b_ag'), b_placements: bk('b_place'), b_regions: bk('b_geo'),
     sa_ag: bk('sa_ag'), st_ag: bk('st_ag'), sa_place: bk('sa_place'), st_place: bk('st_place'), sa_geo: bk('sa_geo'), st_geo: bk('st_geo')
   });

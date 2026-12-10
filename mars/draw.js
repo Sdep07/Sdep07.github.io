@@ -66,21 +66,33 @@ window.Z = (() => {
   return { num, inr, pct, x, status, KPI, day, range, loadState, table, roasCls, stCls, PAL };
 })();
 
-// ---------- Client picker (share view: client dashboards only) ----------
+// ---------- Client picker and Client / Marketer view ----------
 (function () {
   // Hokipo, Whimsy Beauty and Maayam use Zayma's e-commerce layout with their own numbers
   const ECOM = { zayma: 'z', hokipo: 'h', whimsy: 'w', maayam: 'm' };
   const ACCTS = Array.from(document.querySelectorAll('#z-acct option')).map((o) => o.value);
+  const VIEWS = Array.from(new Set(Array.from(document.querySelectorAll('.z-section')).map((s) => s.dataset.view)));
+  const wrap = document.querySelector('.z-wrap');
   const charts = ['trend', 'funnel', 'agchart', 'b_trend', 'b_splitbar', 'b_roasbar', 'sky_lines', 'cr_grid'];
-  const show = (a) => {
-    document.querySelectorAll('#z-acct').forEach((sel) => { sel.value = a; });
-    const sec = ECOM[a] ? 'zayma' : a;
-    dash.setParams({ ec: ECOM[a] || 'z' });
-    document.querySelectorAll('.z-section').forEach((s) => { s.hidden = s.dataset.acct !== sec; });
+  let acct = 'zayma', view = VIEWS.includes('client') ? 'client' : VIEWS[0];
+  const show = () => {
+    document.querySelectorAll('#z-acct').forEach((sel) => { sel.value = acct; });
+    const ec = ECOM[acct] || 'z', sec = ECOM[acct] ? 'zayma' : acct;
+    dash.setParams({ ec });
+    if (wrap) { wrap.classList.toggle('z-view-marketer', view === 'marketer'); wrap.dataset.ec = ec; }
+    document.querySelectorAll('.z-tab[data-view]').forEach((t) => { const on = t.dataset.view === view; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    document.querySelectorAll('.z-section').forEach((s) => { s.hidden = s.dataset.acct !== sec || s.dataset.view !== view; });
     charts.forEach((n) => { try { dash.draw(n); } catch (e) { /* not registered yet */ } });
   };
-  document.querySelectorAll('#z-acct').forEach((sel) => sel.addEventListener('change', () => { show(sel.value); dash.setLink(sel.value); }));
-  const fromHash = () => { const h = (location.hash || '').replace('#', '').split('-')[0]; show(ACCTS.includes(h) ? h : 'zayma'); };
+  const link = () => dash.setLink(VIEWS.length > 1 && view !== 'client' ? acct + '-' + view : acct);
+  document.querySelectorAll('#z-acct').forEach((sel) => sel.addEventListener('change', () => { acct = sel.value; show(); link(); }));
+  document.querySelectorAll('.z-tab[data-view]').forEach((t) => t.addEventListener('click', () => { if (VIEWS.includes(t.dataset.view)) { view = t.dataset.view; show(); link(); } }));
+  const fromHash = () => {
+    const parts = (location.hash || '').replace('#', '').split('-');
+    acct = ACCTS.includes(parts[0]) ? parts[0] : (ACCTS[0] || 'zayma');
+    if (parts[1] && VIEWS.includes(parts[1])) view = parts[1];
+    show();
+  };
   window.addEventListener('hashchange', fromHash);
   fromHash();
 })();
