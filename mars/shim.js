@@ -62,19 +62,21 @@ window.dash = (() => {
   const monthToDate = (key) => { const m = S.meta.asof.slice(0, 8) + '01'; return [{ amount_spent: inRange(key, m, S.meta.asof).reduce((t, r) => t + (r.amount_spent || 0), 0) }]; };
   const ans = (list) => ({ ad_entities: list });
   const P = () => params;
+  // e-commerce brands share one layout: z = Zayma, h = Hokipo, w = Whimsy Beauty (picked by the client menu)
+  const EC = () => (params.ec && S[params.ec + '_cd'] ? params.ec : 'z');
 
   // dataset id -> answer for the dates on screen
   const SRC = {
-    acct: () => ans(whole('z_cd', P().since, P().until)),
-    acct_prev: () => ans(whole('z_cd', P().psince, P().puntil)),
-    campaigns: () => ans(byEntity('z_cd', P().since, P().until, 50)),
+    acct: () => ans(whole(EC() + '_cd', P().since, P().until)),
+    acct_prev: () => ans(whole(EC() + '_cd', P().psince, P().puntil)),
+    campaigns: () => ans(byEntity(EC() + '_cd', P().since, P().until, 50)),
     daily: () => {
       const g = {};
-      inRange('z_cd', P().tsince, P().until).forEach((r) => { (g[r.date_start] || (g[r.date_start] = [])).push(r); });
-      return ans(Object.entries(g).map(([d, list]) => sumRows('z_cd', list, d)));
+      inRange(EC() + '_cd', P().tsince, P().until).forEach((r) => { (g[r.date_start] || (g[r.date_start] = [])).push(r); });
+      return ans(Object.entries(g).map(([d, list]) => sumRows(EC() + '_cd', list, d)));
     },
-    z_ads: () => ans(byEntity('z_ad', P().since, P().until, 50)),
-    z_budg_c: () => ans(S.z_bc), z_budg_a: () => ans(S.z_ba),
+    z_ads: () => ans(byEntity(EC() + '_ad', P().since, P().until, 50)),
+    z_budg_c: () => ans(S[EC() + '_bc'] || []), z_budg_a: () => ans(S[EC() + '_ba'] || []),
     b_adsets: () => ans(byEntity('b_sd', P().since, P().until)),
     b_adsets_prev: () => ans(byEntity('b_sd', P().psince, P().puntil)),
     b_camp: () => ans(byEntity('b_cd', P().since, P().until)),
@@ -108,7 +110,7 @@ window.dash = (() => {
     sa_ag: bk('sa_ag'), st_ag: bk('st_ag'), sa_place: bk('sa_place'), st_place: bk('st_place'), sa_geo: bk('sa_geo'), st_geo: bk('st_geo')
   });
   // Zayma reach and frequency are saved only for the preset date ranges (they cannot be added up day by day)
-  const withReach = (a, b) => { const r = whole('z_cd', a, b); const m = S.z_reach && S.z_reach[a + '|' + b]; if (m) { r[0].reach = m[0]; r[0].frequency = m[1]; } return ans(r); };
+  const withReach = (a, b) => { const r = whole(EC() + '_cd', a, b); const R = S[EC() + '_reach']; const m = R && R[a + '|' + b]; if (m) { r[0].reach = m[0]; r[0].frequency = m[1]; } return ans(r); };
   SRC.acct = () => withReach(P().since, P().until);
   SRC.acct_prev = () => withReach(P().psince, P().puntil);
 

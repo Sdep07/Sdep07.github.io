@@ -68,11 +68,15 @@ window.Z = (() => {
 
 // ---------- Client picker (share view: client dashboards only) ----------
 (function () {
-  const ACCTS = ['zayma', 'berkowits', 'sky'];
+  // Hokipo and Whimsy Beauty use Zayma's e-commerce layout with their own numbers
+  const ECOM = { zayma: 'z', hokipo: 'h', whimsy: 'w' };
+  const ACCTS = Array.from(document.querySelectorAll('#z-acct option')).map((o) => o.value);
   const charts = ['trend', 'funnel', 'agchart', 'b_trend', 'b_splitbar', 'b_roasbar', 'sky_lines', 'cr_grid'];
   const show = (a) => {
     document.querySelectorAll('#z-acct').forEach((sel) => { sel.value = a; });
-    document.querySelectorAll('.z-section').forEach((s) => { s.hidden = s.dataset.acct !== a; });
+    const sec = ECOM[a] ? 'zayma' : a;
+    dash.setParams({ ec: ECOM[a] || 'z' });
+    document.querySelectorAll('.z-section').forEach((s) => { s.hidden = s.dataset.acct !== sec; });
     charts.forEach((n) => { try { dash.draw(n); } catch (e) { /* not registered yet */ } });
   };
   document.querySelectorAll('#z-acct').forEach((sel) => sel.addEventListener('change', () => { show(sel.value); dash.setLink(sel.value); }));
