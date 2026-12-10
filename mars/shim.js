@@ -62,7 +62,7 @@ window.dash = (() => {
   const monthToDate = (key) => { const m = S.meta.asof.slice(0, 8) + '01'; return [{ amount_spent: inRange(key, m, S.meta.asof).reduce((t, r) => t + (r.amount_spent || 0), 0) }]; };
   const ans = (list) => ({ ad_entities: list });
   const P = () => params;
-  // e-commerce brands share one layout: z = Zayma, h = Hokipo, w = Whimsy Beauty (picked by the client menu)
+  // e-commerce brands share one layout: z = Zayma, h = Hokipo, w = Whimsy Beauty, m = Maayam (picked by the client menu)
   const EC = () => (params.ec && S[params.ec + '_cd'] ? params.ec : 'z');
 
   // dataset id -> answer for the dates on screen

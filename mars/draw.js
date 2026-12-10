@@ -68,8 +68,8 @@ window.Z = (() => {
 
 // ---------- Client picker (share view: client dashboards only) ----------
 (function () {
-  // Hokipo and Whimsy Beauty use Zayma's e-commerce layout with their own numbers
-  const ECOM = { zayma: 'z', hokipo: 'h', whimsy: 'w' };
+  // Hokipo, Whimsy Beauty and Maayam use Zayma's e-commerce layout with their own numbers
+  const ECOM = { zayma: 'z', hokipo: 'h', whimsy: 'w', maayam: 'm' };
   const ACCTS = Array.from(document.querySelectorAll('#z-acct option')).map((o) => o.value);
   const charts = ['trend', 'funnel', 'agchart', 'b_trend', 'b_splitbar', 'b_roasbar', 'sky_lines', 'cr_grid'];
   const show = (a) => {
