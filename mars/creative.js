@@ -134,7 +134,7 @@
   const aed = (x) => 'AED ' + Math.round(x).toLocaleString('en-US');
 
   dash.calc('z_wins', {
-    inputs: ['z_ads', 'z_cr', 'z_vid', 'thumbs'], title: 'Zayma: creative winners',
+    inputs: ['z_ads', 'z_cr', 'z_vid', 'thumbs'], title: 'Client: creative winners',
     description: 'Top 50 ads by spend in the dates, with their creative. Per ad: purchases, cost per purchase, ROAS, link CTR, hook (25% video views ÷ impressions, videos). Status against the average cost per purchase of these ads: Pause = 2× that spent with no purchase; Testing = under 5% of spend or under 3 days live; Winner = 20%+ cheaper; Watch = 20%+ dearer or no purchase yet; else Steady. Most purchases first.',
     fn: (ads, cr, vid, thumbs) => {
       const m = maps(cr, vid, thumbs);

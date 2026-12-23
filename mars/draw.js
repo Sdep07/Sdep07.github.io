@@ -68,16 +68,16 @@ window.Z = (() => {
 
 // ---------- Client picker and Client / Marketer view ----------
 (function () {
-  // Hokipo, Whimsy Beauty and Maayam use Zayma's e-commerce layout with their own numbers
-  const ECOM = { zayma: 'z', hokipo: 'h', whimsy: 'w', maayam: 'm' };
+  // e-commerce clients use one layout with their own numbers: v = Viharna
+  const ECOM = { viharna: 'v' };
   const ACCTS = Array.from(document.querySelectorAll('#z-acct option')).map((o) => o.value);
   const VIEWS = Array.from(new Set(Array.from(document.querySelectorAll('.z-section')).map((s) => s.dataset.view)));
   const wrap = document.querySelector('.z-wrap');
   const charts = ['trend', 'funnel', 'agchart', 'b_trend', 'b_splitbar', 'b_roasbar', 'sky_lines', 'cr_grid'];
-  let acct = 'zayma', view = VIEWS.includes('client') ? 'client' : VIEWS[0];
+  let acct = 'viharna', view = VIEWS.includes('client') ? 'client' : VIEWS[0];
   const show = () => {
     document.querySelectorAll('#z-acct').forEach((sel) => { sel.value = acct; });
-    const ec = ECOM[acct] || 'z', sec = ECOM[acct] ? 'zayma' : acct;
+    const ec = ECOM[acct] || 'v', sec = ECOM[acct] ? 'zayma' : acct;
     dash.setParams({ ec });
     if (wrap) { wrap.classList.toggle('z-view-marketer', view === 'marketer'); wrap.dataset.ec = ec; }
     document.querySelectorAll('.z-tab[data-view]').forEach((t) => { const on = t.dataset.view === view; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
@@ -89,7 +89,7 @@ window.Z = (() => {
   document.querySelectorAll('.z-tab[data-view]').forEach((t) => t.addEventListener('click', () => { if (VIEWS.includes(t.dataset.view)) { view = t.dataset.view; show(); link(); } }));
   const fromHash = () => {
     const parts = (location.hash || '').replace('#', '').split('-');
-    acct = ACCTS.includes(parts[0]) ? parts[0] : (ACCTS[0] || 'zayma');
+    acct = ACCTS.includes(parts[0]) ? parts[0] : (ACCTS[0] || 'viharna');
     if (parts[1] && VIEWS.includes(parts[1])) view = parts[1];
     show();
   };

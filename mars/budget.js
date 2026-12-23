@@ -61,12 +61,12 @@ const budgSum = (rows, typed) => {
 };
 
 dash.calc('z_budget', {
-  inputs: ['z_budg_c', 'z_budg_a'], title: 'Zayma: current budgets',
+  inputs: ['z_budg_c', 'z_budg_a'], title: 'Client: current budgets',
   description: 'Every active campaign budget and ad set budget, largest daily budget first; share = part of the total daily budget.',
   fn: (c, a) => budgList(c, a, false)
 });
 dash.calc('z_budget_sum', {
-  inputs: ['z_budget'], title: 'Zayma: total daily budget',
+  inputs: ['z_budget'], title: 'Client: total daily budget',
   description: 'Sum of active daily budgets, split into campaign budgets and ad set budgets; also how many budgets and how many lifetime budgets.',
   fn: (rows) => budgSum(rows, false)
 });
